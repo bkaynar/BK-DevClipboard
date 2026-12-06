@@ -1,5 +1,7 @@
 # DevClipboard
 
+> [Türkçe Dokümantasyon](README.md) · [Latest Release (v1.0.0)](https://github.com/bkaynar/BK-DevClipboard/releases/latest)
+
 A native macOS 14+ developer-focused clipboard manager and terminal snippet vault built with SwiftUI, AppKit (`NSPanel`), and Observation.
 
 ## Highlights
@@ -59,16 +61,20 @@ DevClipboard/
 With network access (links `sindresorhus/KeyboardShortcuts` automatically):
 
 ```bash
-cd DevClipboard
 swift build
 swift test
 swift run DevClipboard
 ```
 
+Or build, bundle, sign, and install directly into `/Applications/DevClipboard.app`:
+
+```bash
+./install.sh
+```
+
 For offline or air-gapped environments (uses the built-in Carbon `RegisterEventHotKey` fallback for `⌘⇧V`):
 
 ```bash
-cd DevClipboard
 DEVCLIPBOARD_OFFLINE=1 swift build
 DEVCLIPBOARD_OFFLINE=1 swift test
 ```

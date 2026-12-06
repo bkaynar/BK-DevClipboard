@@ -17,6 +17,11 @@ if !isOfflineBuild {
     )
 }
 
+let packageRoot = URL(fileURLWithPath: #filePath).deletingLastPathComponent()
+let optionalBuildExcludes = ["build", "dist"].filter {
+    FileManager.default.fileExists(atPath: packageRoot.appendingPathComponent($0).path)
+}
+
 let package = Package(
     name: "DevClipboard",
     defaultLocalization: "en",
@@ -44,10 +49,9 @@ let package = Package(
                 "Resources",
                 "Tests",
                 "README.md",
+                "README.en.md",
                 "install.sh",
-                "build",
-                "dist",
-            ],
+            ] + optionalBuildExcludes,
             sources: [
                 "Models",
                 "Services",
@@ -65,10 +69,9 @@ let package = Package(
                 "Resources",
                 "Tests",
                 "README.md",
+                "README.en.md",
                 "install.sh",
-                "build",
-                "dist",
-            ],
+            ] + optionalBuildExcludes,
             sources: [
                 "App",
                 "Views",

@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="DevClipboard/Resources/logo.png" width="128" height="128" alt="DevClipboard Logo" />
+  <img src="Resources/logo.png" width="128" height="128" alt="DevClipboard Logo" />
 </p>
 
 <h1 align="center">DevClipboard</h1>
@@ -10,7 +10,7 @@
 
 <p align="center">
   <a href="https://github.com/bkaynar/BK-DevClipboard/releases/latest"><strong>Son Sürümü İndir (v1.0.0)</strong></a> ·
-  <a href="DevClipboard/README.md">English Documentation</a>
+  <a href="README.en.md">English Documentation</a>
 </p>
 
 ---
@@ -58,7 +58,6 @@ cd BK-DevClipboard
 ### Seçenek 3 — Swift Package Manager / Xcode ile Geliştirme
 
 ```bash
-cd DevClipboard
 swift build
 swift test
 swift run DevClipboard
@@ -67,15 +66,14 @@ swift run DevClipboard
 Çevrimdışı ortamda derlemek ve test çalıştırmak için:
 
 ```bash
-cd DevClipboard
 DEVCLIPBOARD_OFFLINE=1 swift build
 DEVCLIPBOARD_OFFLINE=1 swift test
 ```
 
 > **Xcode App Projesi İçin Notlar:**
 > - **SPM Bağımlılığı:** `https://github.com/sindresorhus/KeyboardShortcuts` (`2.0.0` ve üzeri) paketini hedefe ekleyin.
-> - **`Info.plist`:** Dock ikonunu gizlemek için `LSUIElement = true` ([Info.plist](DevClipboard/Resources/Info.plist)).
-> - **Entitlements / App Sandbox:** İsteğe bağlı **Auto-Paste on Select** (`CGEvent` ile aktif uygulamaya `⌘V` gönderme) özelliğinin çalışması için App Sandbox devre dışı olmalıdır (`com.apple.security.app-sandbox = false`, [DevClipboard.entitlements](DevClipboard/Resources/DevClipboard.entitlements)).
+> - **`Info.plist`:** Dock ikonunu gizlemek için `LSUIElement = true` ([Info.plist](Resources/Info.plist)).
+> - **Entitlements / App Sandbox:** İsteğe bağlı **Auto-Paste on Select** (`CGEvent` ile aktif uygulamaya `⌘V` gönderme) özelliğinin çalışması için App Sandbox devre dışı olmalıdır (`com.apple.security.app-sandbox = false`, [DevClipboard.entitlements](Resources/DevClipboard.entitlements)).
 
 ---
 
@@ -107,37 +105,37 @@ Varsayılan olarak bir öğe seçildiğinde panoya kopyalanır ve panel kapanır
 
 ```text
 BK-DevClipboard/
-├── install.sh                               # Kök dizin kurulum kısayolu
-└── DevClipboard/
-    ├── App/
-    │   ├── DevClipboardApp.swift            # @main MenuBarExtra, Settings sahnesi ve AppDelegate
-    │   ├── FloatingPanelManager.swift       # Non-activating yüzen NSPanel yöneticisi
-    │   └── HotkeyManager.swift              # KeyboardShortcuts + Carbon (⌘⇧V) yedeği
-    ├── Models/
-    │   ├── ContentType.swift                # ContentType & FilterTab tanımları
-    │   ├── ClipboardItem.swift              # ClipboardItem, ContentMetadata, JWTDetails
-    │   └── Snippet.swift                    # Snippet modeli ve varsayılan CLI snippet'leri
-    ├── Services/
-    │   ├── ClipboardMonitor.swift           # 0.5 sn NSPasteboard changeCount izleyici
-    │   ├── ContentAnalyzer.swift            # JSON, JWT, Base64, CLI, URL ve kod çözümleyici
-    │   ├── StorageService.swift             # Application Support altında atomik JSON depolama
-    │   └── PasteService.swift               # Pano yazma + isteğe bağlı CGEvent ⌘V yapıştırma
-    ├── ViewModels/
-    │   └── ClipboardViewModel.swift         # @MainActor @Observable durum, filtreleme, CRUD
-    ├── Views/
-    │   ├── MainPanelView.swift              # 760×480 bölünmüş yüzen panel ve klavye kontrolü
-    │   ├── ItemRowView.swift                # Tip rozetli, zaman damgalı liste satırı
-    │   ├── DetailPreviewView.swift          # Canlı SF Mono inceleyici ve bağlamsal aksiyonlar
-    │   ├── SnippetsView.swift               # Bölünmüş snippet kasası ve satır içi düzenleyici
-    │   └── SettingsView.swift               # Kısayol kaydedici, limit, izinler ve geçmiş temizleme
-    ├── Resources/
-    │   ├── Info.plist                       # LSUIElement=true, macOS 14.0+ ayarları
-    │   ├── DevClipboard.entitlements        # Auto-Paste için App Sandbox kapalı yapılandırma
-    │   ├── AppIcon.icns                     # macOS uygulama ikonu
-    │   └── logo.png                         # 1024×1024 kaynak logo
-    ├── Tests/DevClipboardTests/             # Birim testleri (26 test)
-    ├── Package.swift
-    └── install.sh                           # Release derleme, .app paketleme, imzalama ve kurulum
+├── App/
+│   ├── DevClipboardApp.swift            # @main MenuBarExtra, Settings sahnesi ve AppDelegate
+│   ├── FloatingPanelManager.swift       # Non-activating yüzen NSPanel yöneticisi
+│   └── HotkeyManager.swift              # KeyboardShortcuts + Carbon (⌘⇧V) yedeği
+├── Models/
+│   ├── ContentType.swift                # ContentType & FilterTab tanımları
+│   ├── ClipboardItem.swift              # ClipboardItem, ContentMetadata, JWTDetails
+│   └── Snippet.swift                    # Snippet modeli ve varsayılan CLI snippet'leri
+├── Services/
+│   ├── ClipboardMonitor.swift           # 0.5 sn NSPasteboard changeCount izleyici
+│   ├── ContentAnalyzer.swift            # JSON, JWT, Base64, CLI, URL ve kod çözümleyici
+│   ├── StorageService.swift             # Application Support altında atomik JSON depolama
+│   └── PasteService.swift               # Pano yazma + isteğe bağlı CGEvent ⌘V yapıştırma
+├── ViewModels/
+│   └── ClipboardViewModel.swift         # @MainActor @Observable durum, filtreleme, CRUD
+├── Views/
+│   ├── MainPanelView.swift              # 760×480 bölünmüş yüzen panel ve klavye kontrolü
+│   ├── ItemRowView.swift                # Tip rozetli, zaman damgalı liste satırı
+│   ├── DetailPreviewView.swift          # Canlı SF Mono inceleyici ve bağlamsal aksiyonlar
+│   ├── SnippetsView.swift               # Bölünmüş snippet kasası ve satır içi düzenleyici
+│   └── SettingsView.swift               # Kısayol kaydedici, limit, izinler ve geçmiş temizleme
+├── Resources/
+│   ├── Info.plist                       # LSUIElement=true, macOS 14.0+ ayarları
+│   ├── DevClipboard.entitlements        # Auto-Paste için App Sandbox kapalı yapılandırma
+│   ├── AppIcon.icns                     # macOS uygulama ikonu
+│   └── logo.png                         # 1024×1024 kaynak logo
+├── Tests/DevClipboardTests/             # Birim testleri (26 test)
+├── Package.swift
+├── install.sh                           # Release derleme, .app paketleme, imzalama ve kurulum
+├── README.md                            # Türkçe dokümantasyon
+└── README.en.md                         # İngilizce dokümantasyon
 ```
 
 ---
